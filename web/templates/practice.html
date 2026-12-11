@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}去識別化案例練習庫｜BioLab Connect{% endblock %}
+{% block body %}
+<div class="workbench no-right">
+  <aside class="sidebar">
+    <a href="{{ url_for('home.index') }}">← 返回首頁目錄</a>
+    <a href="{{ url_for('practice.practice_view') }}" class="active">去識別化案例練習庫</a>
+  </aside>
+  <main class="main-area">
+    <div class="card">
+      <h2 style="margin-top:0;">去識別化案例練習庫（選配擴充卡 4-3）</h2>
+      <p>此模組提供標註明確的「教學合成案例」，讓學生先挑選異常證據再查看科學解釋（待任務 4-3 擴充）。</p>
+    </div>
+  </main>
+</div>
+{% endblock %}

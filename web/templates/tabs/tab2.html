@@ -1,0 +1,28 @@
+<div class="card">
+  <h3 style="margin-top:0;">輸入量測數據（嚴格區分生物重複與技術重複）</h3>
+  <p style="color:var(--muted); font-size:0.88rem;">
+    提示：獨立樣本請填不同 <code>biological_repeat_id</code>；同一樣本重測請填不同 <code>technical_repeat_id</code>，系統不會把技術重測偽充為獨立樣本數 n。
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>樣本 ID</th><th>角色</th><th>生物重複</th><th>技術重複</th>
+        <th>已知濃度</th><th>稀釋倍數</th><th>觀測值</th><th>單位</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.sample_id }}</td>
+        <td>{{ r.sample_role }}</td>
+        <td>{{ r.biological_repeat_id }}</td>
+        <td>{{ r.technical_repeat_id }}</td>
+        <td>{{ r.known_conc if r.known_conc is not none else "-" }}</td>
+        <td>{{ r.dilution_factor if r.dilution_factor is not none else "-" }}</td>
+        <td>{{ r.value }}</td>
+        <td>{{ r.unit }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

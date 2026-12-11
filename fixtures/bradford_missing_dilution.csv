@@ -1,0 +1,8 @@
+run_id,group_id,sample_id,sample_role,biological_repeat_id,technical_repeat_id,known_conc,dilution_factor,value,unit,well_pos
+DEMO-BRAD-NODIL,Group_03,BLK-1,blank,B1,T1,0.0,1.0,0.05,OD595,A1
+DEMO-BRAD-NODIL,Group_03,STD-0,standard,S0,T1,0.0,1.0,0.05,OD595,A2
+DEMO-BRAD-NODIL,Group_03,STD-1,standard,S1,T1,0.2,1.0,0.21,OD595,A3
+DEMO-BRAD-NODIL,Group_03,STD-2,standard,S2,T1,0.4,1.0,0.37,OD595,A4
+DEMO-BRAD-NODIL,Group_03,STD-3,standard,S3,T1,0.6,1.0,0.53,OD595,A5
+DEMO-BRAD-NODIL,Group_03,STD-4,standard,S4,T1,0.8,1.0,0.69,OD595,A6
+DEMO-BRAD-NODIL,Group_03,UNK-1,unknown,U1,T1,,,0.45,OD595,B1

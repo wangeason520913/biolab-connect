@@ -1,0 +1,47 @@
+[
+  {
+    "run_id": "DEMO-GROUP-A",
+    "exp_id": "exp01_bradford",
+    "course_name": "生物化學實驗",
+    "group_id": "Anon_Group_A",
+    "method_version": "Bradford",
+    "is_synthetic_demo": true,
+    "conditions": {
+      "assay_method": "Bradford",
+      "wavelength_nm": 595,
+      "standard_protein": "BSA",
+      "reagent_batch": "LOT-2026A",
+      "reaction_time_min": 10
+    }
+  },
+  {
+    "run_id": "DEMO-GROUP-B",
+    "exp_id": "exp01_bradford",
+    "course_name": "生物化學實驗",
+    "group_id": "Anon_Group_B",
+    "method_version": "Bradford",
+    "is_synthetic_demo": true,
+    "conditions": {
+      "assay_method": "Bradford",
+      "wavelength_nm": 595,
+      "standard_protein": "IgG",
+      "reagent_batch": "LOT-2026A",
+      "reaction_time_min": 10
+    }
+  },
+  {
+    "run_id": "DEMO-GROUP-C",
+    "exp_id": "exp01_bradford",
+    "course_name": "生物化學實驗",
+    "group_id": "Anon_Group_C",
+    "method_version": "BCA",
+    "is_synthetic_demo": true,
+    "conditions": {
+      "assay_method": "BCA",
+      "wavelength_nm": 562,
+      "standard_protein": "BSA",
+      "reagent_batch": "LOT-BCA-01",
+      "reaction_time_min": 30
+    }
+  }
+]

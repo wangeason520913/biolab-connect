@@ -1,0 +1,23 @@
+<div class="card">
+  <h3 style="margin-top:0;">品質與跨組可比較性檢查</h3>
+  <p style="color:var(--muted); font-size:0.88rem;">
+    不把不理想的結果都當成失敗：陰性結果可能有效，模型不適合、資訊不足與操作誤差分開處理。
+  </p>
+
+  <h4>當前品質旗標</h4>
+  {% if summary.quality_flags %}
+    <ul>
+      {% for f in summary.quality_flags %}
+        <li><strong>[{{ f.code }}]</strong> {{ f.message }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>目前示範資料未觸發異常旗標（任務 2-1 與 3-X 將接入跨組四態比較表）。</p>
+  {% endif %}
+
+  <h4>跨組比較檢查鍵規格</h4>
+  <p style="font-size:0.88rem;">
+    必同方法欄位：<code>{{ plugin.get_comparability_keys().must_match | join(", ") or "依實驗種類" }}</code> ｜
+    不同需分層欄位：<code>{{ plugin.get_comparability_keys().stratify_if_diff | join(", ") }}</code>
+  </p>
+</div>

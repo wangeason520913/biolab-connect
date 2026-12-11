@@ -1,0 +1,25 @@
+<div class="card">
+  <h3 style="margin-top:0;">白話原理與核心問題</h3>
+  <p><strong>一句話原理：</strong>{{ plugin.one_line_principle }}</p>
+  <p><strong>要回答的問題：</strong>{{ plugin.core_question }}</p>
+  <p><strong>支援方法版本：</strong>{{ plugin.method_versions | join(" ／ ") }}</p>
+
+  <h4>標準 CSV 範本欄位規格</h4>
+  <table class="data-table">
+    <thead>
+      <tr><th>欄位代碼</th><th>中文說明</th><th>要求</th></tr>
+    </thead>
+    <tbody>
+      {% for col in plugin.get_template_columns() %}
+      <tr>
+        <td><code>{{ col.name }}</code></td>
+        <td>{{ col.label }}</td>
+        <td>{{ col.required }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:12px;">
+    <button class="btn" onclick="switchTab(4)">直接查看示範圖表與計算 (頁籤 4) →</button>
+  </p>
+</div>

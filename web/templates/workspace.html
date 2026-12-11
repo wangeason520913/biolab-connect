@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ plugin.title }}｜BioLab Connect{% endblock %}
+{% block body %}
+<div class="workbench">
+  <aside class="sidebar">
+    <a href="{{ url_for('home.index') }}">← 返回首頁目錄</a>
+    <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;">
+    {% for p in all_plugins %}
+      <a href="{{ url_for('workspace.experiment_view', exp_id=p.exp_id) }}"
+         class="{% if p.exp_id == plugin.exp_id %}active{% endif %}">
+        {{ p.card_number }}. {{ p.title }}
+      </a>
+    {% endfor %}
+    <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;">
+    <a href="{{ url_for('prep.prep_view') }}">稀釋與 PCR 配液工具</a>
+  </aside>
+
+  <main class="main-area">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;">{{ plugin.card_number }}. {{ plugin.title }}</h2>
+        <small style="color:var(--muted);">當前 Run: {{ meta.run_id }} ｜ 資料標記：教學合成示範數據</small>
+      </div>
+      <div>
+        {% if plugin.is_implemented %}
+          <span class="badge-open">第一版已開放模組</span>
+        {% else %}
+          <span class="badge-plan">第二階段卡帶空殼（共用七頁籤預覽）</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab(1)">1 原理與準備</button>
+      <button class="tab-btn" onclick="switchTab(2)">2 輸入數據</button>
+      <button class="tab-btn" onclick="switchTab(3)">3 條件與紀錄</button>
+      <button class="tab-btn" onclick="switchTab(4)">4 圖表與計算</button>
+      <button class="tab-btn" onclick="switchTab(5)">5 品質與差異</button>
+      <button class="tab-btn" onclick="switchTab(6)">6 AI 追問紀錄</button>
+      <button class="tab-btn" onclick="switchTab(7)">7 保存與重做</button>
+    </div>
+
+    <div id="tab-1" class="tab-pane active">{% include "tabs/tab1.html" %}</div>
+    <div id="tab-2" class="tab-pane">{% include "tabs/tab2.html" %}</div>
+    <div id="tab-3" class="tab-pane">{% include "tabs/tab3.html" %}</div>
+    <div id="tab-4" class="tab-pane">{% include "tabs/tab4.html" %}</div>
+    <div id="tab-5" class="tab-pane">{% include "tabs/tab5.html" %}</div>
+    <div id="tab-6" class="tab-pane">{% include "tabs/tab6.html" %}</div>
+    <div id="tab-7" class="tab-pane">{% include "tabs/tab7.html" %}</div>
+  </main>
+
+  {% include "partials/ai_assistant.html" %}
+</div>
+
+<script>
+  const PLOTLY_PAYLOAD = {{ summary.plotly_payload | tojson }};
+  let plotRendered = false;
+
+  function renderMainPlot() {
+    const el = document.getElementById("plotly-chart");
+    if (!el || !PLOTLY_PAYLOAD || !PLOTLY_PAYLOAD.traces) return;
+    Plotly.newPlot(el, PLOTLY_PAYLOAD.traces, PLOTLY_PAYLOAD.layout || {}, {responsive: true});
+    plotRendered = true;
+  }
+
+  function switchTab(num) {
+    document.querySelectorAll(".tab-btn").forEach((b, idx) => {
+      b.classList.toggle("active", idx + 1 === num);
+    });
+    document.querySelectorAll(".tab-pane").forEach((p, idx) => {
+      p.classList.toggle("active", idx + 1 === num);
+    });
+    if (num === 4) {
+      setTimeout(renderMainPlot, 30);
+    }
+  }
+</script>
+{% endblock %}

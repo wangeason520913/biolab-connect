@@ -1,0 +1,26 @@
+[
+  {
+    "ref_id": "REF-01",
+    "exp_id": "exp01_bradford",
+    "title": "QIAGEN Bench Guide: Quantifying Proteins Using the Bradford Method",
+    "url": "https://www.qiagen.com/us/knowledge-and-support/knowledge-hub/bench-guide/protein/protein-analysis/quantifying-proteins-using-the-bradford-method",
+    "category": "蛋白質定量原理",
+    "verified_at": "2026-11-01"
+  },
+  {
+    "ref_id": "REF-02",
+    "exp_id": "exp01_bradford",
+    "title": "Thermo Fisher: Protein Assay Data Analysis",
+    "url": "https://www.thermofisher.com/us/en/home/life-science/protein-biology/protein-biology-learning-center/protein-biology-resource-library/pierce-protein-methods/protein-assay-data-analysis.html",
+    "category": "標準曲線與有效範圍",
+    "verified_at": "2026-11-01"
+  },
+  {
+    "ref_id": "REF-07",
+    "exp_id": "exp05_pcr_gel",
+    "title": "Thermo Fisher: DNA Electrophoresis Guide",
+    "url": "https://tools.thermofisher.com/content/sfs/manuals/MAN0012614_Gen_Recommend_DNA_Electrophoresis_UG.pdf",
+    "category": "PCR 與電泳判讀",
+    "verified_at": "2026-11-01"
+  }
+]

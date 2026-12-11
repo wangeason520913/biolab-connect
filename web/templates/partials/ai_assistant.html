@@ -1,0 +1,82 @@
+<aside class="ai-panel">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong>二合一 AI 科學小助手</strong>
+    <span id="ai-mode-badge" class="badge-plan">{{ assistant.mode_badge }}</span>
+  </div>
+
+  <!-- 上半部：結構化按鈕引導排錯（斷網亦 100% 可用） -->
+  <div class="ai-box">
+    <div><strong>1. 已觀察現象：</strong><span id="ai-phenom">{{ assistant.observed_phenomenon }}</span></div>
+    <div style="margin-top:6px;"><strong>2. 引用證據：</strong>
+      <ul style="margin:4px 0; padding-left:18px;">
+        {% for ev in assistant.evidence_citations %}
+          <li>{{ ev }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div><strong>3. 候選排錯方向：</strong>{{ assistant.candidate_causes | join("、") }}</div>
+    {% if assistant.next_question %}
+    <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+      <strong>4. 單題追問：</strong>
+      <p style="margin:4px 0 8px 0;">{{ assistant.next_question.prompt }}</p>
+      <div style="display:flex; gap:6px;">
+        {% for opt in assistant.next_question.options %}
+          <button type="button" class="btn btn-outline" onclick="sendAssistantAction('{{ opt }}', '')">{{ opt }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- 下半部：有科學護欄的自由打字問答 -->
+  <div>
+    <strong style="font-size:0.88rem;">自由提問（強制帶入當前實驗證據護欄）</strong>
+    <div style="margin:6px 0;">
+      {% for sug in assistant.quick_suggestions %}
+        <span class="chip" onclick="sendAssistantAction('', '{{ sug }}')">{{ sug }}</span>
+      {% endfor %}
+    </div>
+    <div id="ai-chat-log" class="chat-log">歡迎提問！我會根據目前畫面上的客觀計算結果與條件紀錄協助你排查，不會憑空瞎猜器材故障。</div>
+    <div style="display:flex; gap:6px; margin-top:8px;">
+      <input id="ai-user-input" type="text" placeholder="輸入你的實驗疑問..." style="flex:1; padding:7px;"
+             onkeydown="if(event.key==='Enter') submitChatBox();">
+      <button type="button" class="btn" onclick="submitChatBox()">送出</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  async function sendAssistantAction(selectedAnswer, presetMessage) {
+    const logEl = document.getElementById("ai-chat-log");
+    const badgeEl = document.getElementById("ai-mode-badge");
+    const label = selectedAnswer ? `[點擊回答：${selectedAnswer}]` : presetMessage;
+    logEl.textContent += `\n\n你：${label}\n小助手思考中...`;
+    logEl.scrollTop = logEl.scrollHeight;
+
+    try {
+      const resp = await fetch("/api/assistant", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          exp_id: "{{ plugin.exp_id }}",
+          selected_answer: selectedAnswer || null,
+          user_message: presetMessage || null
+        })
+      });
+      const data = await resp.json();
+      badgeEl.textContent = data.mode_badge || "";
+      logEl.textContent = logEl.textContent.replace(/\n小助手思考中\.\.\.$/, "") + `\n小助手：${data.chat_reply}`;
+      logEl.scrollTop = logEl.scrollHeight;
+    } catch (err) {
+      logEl.textContent += `\n[連線異常，請確認本機伺服器狀態]`;
+    }
+  }
+
+  function submitChatBox() {
+    const input = document.getElementById("ai-user-input");
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = "";
+    sendAssistantAction("", msg);
+  }
+</script>

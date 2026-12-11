@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}稀釋與 PCR 配液工具｜BioLab Connect{% endblock %}
+{% block body %}
+<div class="workbench no-right">
+  <aside class="sidebar">
+    <a href="{{ url_for('home.index') }}">← 返回首頁目錄</a>
+    <a href="{{ url_for('prep.prep_view') }}" class="active">稀釋與 PCR 配液工具</a>
+  </aside>
+
+  <main class="main-area">
+    <h2>溶液稀釋與 PCR 配液計算器（與 tkinter 桌面版共用核心算式）</h2>
+    {% if error_msg %}
+      <div class="card" style="border-color:#dc2626; color:#b91c1c; margin-bottom:14px;">錯誤：{{ error_msg }}</div>
+    {% endif %}
+
+    <div class="card-grid">
+      <form method="post" class="card">
+        <input type="hidden" name="form_type" value="dilution">
+        <h3 style="margin-top:0;">1. 一般溶液稀釋 (C1V1 = C2V2)</h3>
+        <p><label>儲備濃度 C1 (mg/mL)：<input type="number" step="any" name="stock_conc" value="10.0"></label></p>
+        <p><label>目標濃度 C2 (mg/mL)：<input type="number" step="any" name="target_conc" value="2.0"></label></p>
+        <p><label>終體積 V2 (mL)：<input type="number" step="any" name="final_volume" value="5.0"></label></p>
+        <button type="submit" class="btn">計算取用體積</button>
+        {% if dilution_result %}
+          <p style="margin-top:12px; color:var(--teal); font-weight:600;">
+            取母液：{{ dilution_result.take_stock_volume }} {{ dilution_result.volume_unit }} ｜
+            補溶劑：{{ dilution_result.add_solvent_volume }} {{ dilution_result.volume_unit }}
+          </p>
+        {% endif %}
+      </form>
+
+      <form method="post" class="card">
+        <input type="hidden" name="form_type" value="pcr">
+        <h3 style="margin-top:0;">2. PCR Master Mix 共用配液</h3>
+        <p><label>總反應管數（含陽性與無模板對照）：<input type="number" name="reaction_count" value="8" min="1"></label></p>
+        <button type="submit" class="btn">計算 Master Mix</button>
+        {% if pcr_result %}
+          <ul style="margin-top:12px; font-size:0.88rem;">
+            {% for comp in pcr_result.shared_components %}
+              <li>{{ comp.name }}：每管 {{ comp.per_tube_ul }} µL ／ 共用總取量 <strong>{{ comp.total_ul }} µL</strong></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

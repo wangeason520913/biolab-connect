@@ -1,0 +1,32 @@
+<div class="card">
+  <h3 style="margin-top:0;">互動圖表與同源計算結果</h3>
+  <div id="plotly-chart" style="width:100%; height:360px;"></div>
+
+  {% if summary.result_table %}
+  <h4>計算結果表（與上方圖表共用同一資料源）</h4>
+  <table class="data-table">
+    <thead>
+      <tr>
+        {% for k in summary.result_table[0].keys() %}
+          <th>{{ k }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in summary.result_table %}
+      <tr>
+        {% for val in row.values() %}
+          <td>{{ val if val is not none else "待補資料" }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <div class="three-sentences">
+    <p style="margin:4px 0;"><strong>【算到什麼】</strong>{{ summary.three_sentences.what_calculated }}</p>
+    <p style="margin:4px 0;"><strong>【根據什麼】</strong>{{ summary.three_sentences.based_on_what }}</p>
+    <p style="margin:4px 0;"><strong>【不能說什麼】</strong>{{ summary.three_sentences.what_cannot_claim }}</p>
+  </div>
+</div>

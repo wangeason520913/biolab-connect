@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="workbench no-right">
+  <aside class="sidebar">
+    <a href="{{ url_for('home.index') }}" class="active">實驗目錄 (9 大類)</a>
+    <a href="{{ url_for('workspace.experiment_view', exp_id='exp01_bradford') }}">Bradford 定量示範</a>
+    <a href="{{ url_for('prep.prep_view') }}">稀釋與 PCR 配液工具</a>
+    <a href="{{ url_for('practice.practice_view') }}">去識別化案例練習庫</a>
+  </aside>
+
+  <main class="main-area">
+    <div class="card" style="margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="margin:0 0 6px 0;">選擇你正在進行的生化實驗</h2>
+        <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+          所有實驗共用一致的「七個標準頁籤」與右側「二合一證據導向 AI 小助手」。未開放模組亦可點入預覽統一架構規格。
+        </p>
+      </div>
+      <div>
+        <a class="btn" href="{{ url_for('workspace.experiment_view', exp_id='exp01_bradford') }}">載入 Bradford 示範數據</a>
+        <a class="btn btn-outline" href="{{ url_for('prep.prep_view') }}">開啟配液計算器</a>
+      </div>
+    </div>
+
+    {% for category, cards in grouped_cards.items() %}
+    <h3 style="margin: 18px 0 10px 0;">{{ category }}</h3>
+    <div class="card-grid">
+      {% for c in cards %}
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>#{{ c.card_number }} {{ c.title }}</strong>
+          {% if c.is_implemented %}
+            <span class="badge-open">{{ c.status_text }}</span>
+          {% else %}
+            <span class="badge-plan">規劃預覽</span>
+          {% endif %}
+        </div>
+        <p style="font-size:0.86rem; margin:6px 0;"><strong>核心問題：</strong>{{ c.core_question }}</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0;">輸入：{{ c.input_summary }}</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 12px 0;">輸出：{{ c.output_summary }}</p>
+        <a class="btn {% if not c.is_implemented %}btn-outline{% endif %}"
+           href="{{ url_for('workspace.experiment_view', exp_id=c.exp_id) }}">
+          {% if c.is_implemented %}進入實驗工作桌{% else %}預覽七頁籤規格{% endif %}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="card">
+      <h4 style="margin-top:0;">本機示範資料庫最近紀錄 (SQLite Seed Runs)</h4>
+      <table class="data-table">
+        <thead>
+          <tr><th>Run ID</th><th>實驗模組</th><th>方法版本</th><th>組別</th><th>類型</th></tr>
+        </thead>
+        <tbody>
+          {% for r in recent_runs %}
+          <tr>
+            <td>{{ r.run_id }}</td>
+            <td>{{ r.exp_id }}</td>
+            <td>{{ r.method_version }}</td>
+            <td>{{ r.group_id }}</td>
+            <td>{{ "教學合成示範" if r.is_synthetic_demo else "實測紀錄" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
