@@ -1,32 +1,16 @@
-<div class="card">
-  <h3 style="margin-top:0;">互動圖表與同源計算結果</h3>
-  <div id="plotly-chart" style="width:100%; height:360px;"></div>
-
-  {% if summary.result_table %}
-  <h4>計算結果表（與上方圖表共用同一資料源）</h4>
-  <table class="data-table">
-    <thead>
-      <tr>
-        {% for k in summary.result_table[0].keys() %}
-          <th>{{ k }}</th>
-        {% endfor %}
-      </tr>
-    </thead>
-    <tbody>
-      {% for row in summary.result_table %}
-      <tr>
-        {% for val in row.values() %}
-          <td>{{ val if val is not none else "待補資料" }}</td>
-        {% endfor %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% endif %}
-
-  <div class="three-sentences">
-    <p style="margin:4px 0;"><strong>【算到什麼】</strong>{{ summary.three_sentences.what_calculated }}</p>
-    <p style="margin:4px 0;"><strong>【根據什麼】</strong>{{ summary.three_sentences.based_on_what }}</p>
-    <p style="margin:4px 0;"><strong>【不能說什麼】</strong>{{ summary.three_sentences.what_cannot_claim }}</p>
-  </div>
-</div>
+<section class="content-panel">
+  <div class="content-heading"><div><p class="eyebrow">04 / ANALYSIS</p><h2>圖表與計算</h2><p>圖表與結果表均來自同一份後端分析摘要。</p></div>
+    {% if summary %}<span class="badge-neutral">分析狀態：{{ summary.status }}</span>{% endif %}</div>
+  {% if summary %}
+    {% if summary.status == 'needs_info' %}<div class="notice notice-warning">分析資料不足{% if summary.missing_fields %}，待補：{{ summary.missing_fields | join('、') }}{% endif %}。以下僅顯示卡帶可提供的部分結果。</div>{% elif summary.status == 'error' %}<div class="notice notice-error" role="alert">卡帶回報分析失敗；請查看品質旗標及缺失欄位，勿將下方內容視為成功結果。</div>{% endif %}
+    {% if summary.metrics %}<div class="metric-grid">{% for key, value in summary.metrics.items() %}<div class="metric-item"><span>{{ key }}</span><strong>{{ value if value is not mapping else value|tojson }}</strong></div>{% endfor %}</div>{% endif %}
+    <div class="subheading"><div><h3>互動圖表</h3><p>縮放或移動滑鼠探索數據；點選可追溯的資料點查看原始觀測。</p></div><span class="section-meta">PLOTLY / INTERACTIVE</span></div>
+    <div id="plot-container"><div class="loading-state">正在載入圖表…</div></div>
+    <p id="plot-message" class="muted" role="status">圖表定位僅使用實驗卡帶明確提供的資料列識別資訊。</p>
+    <div class="subheading"><div><h3>計算結果</h3><p>顯示卡帶輸出的數據，不由瀏覽器重新計算。</p></div></div>
+    {% if summary.result_table %}<div class="table-wrap"><table class="data-table"><thead><tr>{% for col in result_columns %}<th>{{ col }}</th>{% endfor %}</tr></thead><tbody>
+      {% for row in summary.result_table %}<tr>{% for col in result_columns %}<td>{{ row.get(col) if row.get(col) is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-state compact-empty">此版本尚無計算結果表。</div>{% endif %}
+    <div class="conclusions"><div><span>01</span><strong>算到什麼</strong><p>{{ summary.three_sentences.what_calculated }}</p></div><div><span>02</span><strong>根據什麼</strong><p>{{ summary.three_sentences.based_on_what }}</p></div><div><span>03</span><strong>不能說什麼</strong><p>{{ summary.three_sentences.what_cannot_claim }}</p></div></div>
+  {% else %}<div class="empty-state"><strong>尚無此版本的分析快照</strong><p>未保存草稿請先確認條件並執行分析；舊版本不會自動以新版程式覆寫。</p>{% if draft_id %}<button type="button" class="btn btn-outline btn-small" data-go-tab="3">填寫條件</button>{% endif %}</div>{% endif %}
+</section>

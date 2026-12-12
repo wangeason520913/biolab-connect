@@ -1,23 +1,12 @@
-<div class="card">
-  <h3 style="margin-top:0;">品質與跨組可比較性檢查</h3>
-  <p style="color:var(--muted); font-size:0.88rem;">
-    不把不理想的結果都當成失敗：陰性結果可能有效，模型不適合、資訊不足與操作誤差分開處理。
-  </p>
-
-  <h4>當前品質旗標</h4>
-  {% if summary.quality_flags %}
-    <ul>
-      {% for f in summary.quality_flags %}
-        <li><strong>[{{ f.code }}]</strong> {{ f.message }}</li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p>目前示範資料未觸發異常旗標（任務 2-1 與 3-X 將接入跨組四態比較表）。</p>
-  {% endif %}
-
-  <h4>跨組比較檢查鍵規格</h4>
-  <p style="font-size:0.88rem;">
-    必同方法欄位：<code>{{ plugin.get_comparability_keys().must_match | join(", ") or "依實驗種類" }}</code> ｜
-    不同需分層欄位：<code>{{ plugin.get_comparability_keys().stratify_if_diff | join(", ") }}</code>
-  </p>
-</div>
+<section class="content-panel">
+  <div class="content-heading"><div><p class="eyebrow">05 / QUALITY REVIEW</p><h2>品質與差異</h2><p>檢查品質標記與缺失紀錄，不會自動刪除任何數據。</p></div></div>
+  {% if summary %}
+    <h3>品質標記</h3>
+    {% if summary.quality_flags %}<div class="flag-list">{% for flag in summary.quality_flags %}<div class="flag flag-{{ flag.severity }}"><span class="severity-label">{{ {'info':'資訊', 'warning':'警告', 'blocker':'阻斷'}.get(flag.severity, flag.severity) }}</span><div><strong>{{ flag.code }}</strong><p>{{ flag.message }}</p>{% if flag.sample_id %}<button class="link-button sample-lookup" type="button" data-sample="{{ flag.sample_id }}">查看樣本 {{ flag.sample_id }} 的所有觀測 →</button>{% endif %}</div></div>{% endfor %}</div>
+    {% else %}<div class="empty-state compact-empty">此分析摘要未提供品質標記；不代表已完成所有品質驗證。</div>{% endif %}
+    <div class="section-rule"></div><h3>需要補充的欄位</h3>
+    {% if summary.missing_fields %}<ul>{% for field in summary.missing_fields %}<li><code>{{ field }}</code></li>{% endfor %}</ul>{% else %}<p class="muted">此摘要未列出缺失欄位。</p>{% endif %}
+  {% else %}<div class="empty-state"><strong>尚無品質分析摘要</strong><p>請先執行分析；沒有資料時不推測品質狀態。</p></div>{% endif %}
+  <div class="section-rule"></div><div class="subheading"><div><h3>跨組可比較性</h3><p>四態判斷由任務 2-1 的共用引擎提供。</p></div><span class="badge-plan">等待整合</span></div>
+  <div class="notice notice-info">目前沒有針對這個版本的正式跨組比較結果，不會自行推測。</div>
+</section>

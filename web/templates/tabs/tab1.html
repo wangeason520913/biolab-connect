@@ -1,25 +1,17 @@
-<div class="card">
-  <h3 style="margin-top:0;">白話原理與核心問題</h3>
-  <p><strong>一句話原理：</strong>{{ plugin.one_line_principle }}</p>
-  <p><strong>要回答的問題：</strong>{{ plugin.core_question }}</p>
-  <p><strong>支援方法版本：</strong>{{ plugin.method_versions | join(" ／ ") }}</p>
-
-  <h4>標準 CSV 範本欄位規格</h4>
-  <table class="data-table">
-    <thead>
-      <tr><th>欄位代碼</th><th>中文說明</th><th>要求</th></tr>
-    </thead>
-    <tbody>
-      {% for col in plugin.get_template_columns() %}
-      <tr>
-        <td><code>{{ col.name }}</code></td>
-        <td>{{ col.label }}</td>
-        <td>{{ col.required }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  <p style="margin-top:12px;">
-    <button class="btn" onclick="switchTab(4)">直接查看示範圖表與計算 (頁籤 4) →</button>
-  </p>
-</div>
+<section class="content-panel">
+  <div class="content-heading"><div><p class="eyebrow">01 / GET STARTED</p><h2>原理與準備</h2><p>先理解實驗問題，再準備分析所需的資料。</p></div></div>
+  <div class="principle-block"><span class="overline">一句話原理</span><p>{{ plugin.one_line_principle }}</p></div>
+  <div class="detail-grid">
+    <div><span class="overline">核心問題</span><p>{{ plugin.core_question }}</p></div>
+    <div><span class="overline">支援方法</span><p>{{ plugin.method_versions | join(' / ') }}</p></div>
+    <div><span class="overline">主要輸入</span><p>{{ plugin.input_summary }}</p></div>
+    <div><span class="overline">預期輸出</span><p>{{ plugin.output_summary }}</p></div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="subheading"><div><h3>輸入範本欄位</h3><p>請依卡帶規格與共用觀測欄位準備資料。</p></div><a class="btn btn-outline btn-small" href="{{ url_for('workspace.template_csv', exp_id=plugin.exp_id) }}">下載 CSV 範本 ↓</a></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>欄位代碼</th><th>說明</th><th>填寫要求</th></tr></thead><tbody>
+    {% for col in plugin.get_template_columns() %}<tr><td><code>{{ col.name }}</code></td><td>{{ col.label }}</td><td>{{ col.required }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="section-actions"><form method="post" action="{{ url_for('workspace.start_demo', exp_id=plugin.exp_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn" type="submit">載入教學示範 →</button></form>
+    <button class="btn btn-outline" type="button" data-go-tab="2">前往輸入數據</button></div>
+</section>

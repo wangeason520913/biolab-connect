@@ -2,25 +2,27 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}BioLab Connect｜生化實驗學習平台{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <header class="topbar">
-    <div>
-      <a href="{{ url_for('home.index') }}">BioLab Connect｜生化實驗學習平台</a>
-    </div>
-    <div class="topbar-badges">
-      <span>課程：生物化學實驗</span>
-      <span>組別：第 9 組</span>
-      <span>比較前查條件・解釋前查證據</span>
-    </div>
+    <a class="brand" href="{{ url_for('home.index') }}">
+      <span class="brand-symbol" aria-hidden="true">B<span>+</span></span>
+      <span>BioLab <strong>Connect</strong></span>
+    </a>
+    <nav class="topnav" aria-label="主要導覽">
+      <a href="{{ url_for('home.index') }}#about">平台簡介</a>
+      <a href="{{ url_for('home.index') }}#experiments">實驗目錄</a>
+      <a href="{{ url_for('prep.prep_view') }}">配液工具 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <span class="topbar-caption">生化實驗學習平台</span>
   </header>
-
   {% block body %}{% endblock %}
-
   <script src="{{ url_for('static', filename='js/voice_note.js') }}"></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>
