@@ -96,7 +96,10 @@ def export_antigravity_chats(member: str) -> int:
     for conv_dir in sorted(brain_dir.iterdir()):
         if not conv_dir.is_dir():
             continue
-        transcript_file = conv_dir / ".system_generated" / "logs" / "transcript.jsonl"
+        logs_dir = conv_dir / ".system_generated" / "logs"
+        transcript_file = logs_dir / "transcript_full.jsonl"
+        if not transcript_file.exists():
+            transcript_file = logs_dir / "transcript.jsonl"
         if not transcript_file.exists():
             continue
         if not is_project_related_transcript(transcript_file):
