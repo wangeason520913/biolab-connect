@@ -296,9 +296,9 @@ def _build_quick_suggestions(summary: AnalysisSummary) -> list[str]:
         "技術重複跟生物重複差在哪？",
     ]
     if summary.missing_fields:
-        suggestions.insert(0, "目前缺少哪些欄位會影響結果與比較？")
+        suggestions.insert(0, "目前缺少哪些欄位會影響這次分析結果？")
     else:
-        suggestions.append("目前缺少哪些條件會影響跨組比較？")
+        suggestions.append("這次實驗條件有哪些地方需要注意？")
     if summary.quality_flags:
         suggestions.append("這些品質旗標建議我下一步重做什麼？")
     return suggestions[:4]

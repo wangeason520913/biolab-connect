@@ -1,8 +1,7 @@
 """
-跨組「四態可比較性檢查」通用引擎 (core/comparability/engine.py)
+條件比對與去識別化通用引擎 (core/comparability/engine.py)
 對應任務卡：TASKS.md -> 2-1
 
-核心精神：「比較前查條件」
 輸入兩筆（或多筆）RunMetadata，依據實驗卡帶宣告之 `comparability_keys`
 （must_match / required_info / stratify_if_diff），嚴格判定四種狀態：
 1. `incomparable`      （不適合比較）：跨實驗、跨方法（如 Bradford vs BCA）或必須一致之關鍵因子不符（如跨凝膠），強制阻擋合併擬合。

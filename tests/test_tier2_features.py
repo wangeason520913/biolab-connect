@@ -1,4 +1,4 @@
-"""Tier 2 功能整合測試：/compare 四態介面、Excel 貼上匯入、科學狀態條與前端元件。"""
+"""Tier 2 功能整合測試：移除 /compare 驗證、Excel 貼上匯入、科學狀態條與前端元件。"""
 
 from __future__ import annotations
 
@@ -23,52 +23,21 @@ def _extract_csrf(html: str) -> str:
     return m.group(1)
 
 
-class TestCompareWebPage:
-    def test_compare_get_renders_presets_and_legend(self, tmp_path, monkeypatch):
+class TestCompareRemovedAndHomeCleaned:
+    def test_compare_route_removed(self, tmp_path, monkeypatch):
         client = _make_client(tmp_path, monkeypatch)
         resp = client.get("/compare")
+        assert resp.status_code == 404
+
+    def test_home_and_nav_do_not_expose_compare_or_removed_slogan(self, tmp_path, monkeypatch):
+        client = _make_client(tmp_path, monkeypatch)
+        resp = client.get("/")
         assert resp.status_code == 200
         body = resp.get_data(as_text=True)
-        assert "跨組四態可比較性檢查" in body
-        assert "Bradford BSA vs IgG" in body
-        assert "Bradford vs BCA" in body
-        assert "可直接比較" in body
-
-    def test_compare_stratified_and_deidentified(self, tmp_path, monkeypatch):
-        client = _make_client(tmp_path, monkeypatch)
-        resp = client.post(
-            "/compare",
-            data={"run_a": "DEMO-GROUP-A", "run_b": "DEMO-GROUP-B", "deidentify": "yes"},
-        )
-        assert resp.status_code == 200
-        body = resp.get_data(as_text=True)
-        assert "需分層比較" in body
-        assert "已去識別化" in body
-        assert "匿名組別 A" in body
-        assert "standard_protein" in body
-
-    def test_compare_incomparable_blocks_merge(self, tmp_path, monkeypatch):
-        client = _make_client(tmp_path, monkeypatch)
-        resp = client.get("/compare?run_a=DEMO-GROUP-A&run_b=DEMO-GROUP-C&deidentify=no")
-        assert resp.status_code == 200
-        body = resp.get_data(as_text=True)
-        assert "不適合比較" in body
-        assert "強制阻擋合併擬合" in body
-        assert "開啟此版本工作區" in body
-
-    def test_compare_comparable_allows_merge(self, tmp_path, monkeypatch):
-        client = _make_client(tmp_path, monkeypatch)
-        resp = client.get("/compare?run_a=DEMO-BRAD-01&run_b=DEMO-BRAD-OUTLIER&deidentify=yes")
-        assert resp.status_code == 200
-        body = resp.get_data(as_text=True)
-        assert "可直接比較" in body
-        assert "允許合併擬合" in body
-
-    def test_compare_same_run_rejected(self, tmp_path, monkeypatch):
-        client = _make_client(tmp_path, monkeypatch)
-        resp = client.post("/compare", data={"run_a": "DEMO-GROUP-A", "run_b": "DEMO-GROUP-A"})
-        assert resp.status_code == 200
-        assert "請選擇兩個不同的實驗版本" in resp.get_data(as_text=True)
+        assert "/compare" not in body
+        assert "比較前查條件" not in body
+        assert "解釋前查證據" not in body
+        assert "修改後查結果" not in body
 
 
 class TestExcelTsvPasteImport:

@@ -33,7 +33,6 @@
       </a>
     {% endfor %}
     <div class="sidebar-label">共用工具</div>
-    <a href="/compare">跨組可比較性檢查 <span aria-hidden="true">↗</span></a>
     <a href="{{ url_for('prep.prep_view') }}">配液計算器 <span aria-hidden="true">↗</span></a>
     <a href="{{ url_for('practice.practice_view') }}">案例練習庫 <span aria-hidden="true">↗</span></a>
   </aside>
@@ -98,7 +97,7 @@
 
   <div id="assistant-column" class="assistant-column">
     <div id="assistant-ready">{% include "partials/ai_assistant.html" %}</div>
-    <aside id="assistant-stale" class="ai-panel" hidden><strong>二合一 AI 科學小助手</strong><p>條件已修改，請先重新執行分析，再查看更新後的提示。</p></aside>
+    <aside id="assistant-stale" class="ai-panel" hidden><strong>AI 科學小助手</strong><p>條件已修改，請先重新執行分析，再查看更新後的提示。</p></aside>
   </div>
 </div>
 <script id="workspace-data" type="application/json">{{ {'rows': rows_data, 'payload': summary.plotly_payload if summary else {}, 'selectedTab': selected_tab, 'draftId': draft_id, 'revision': revision, 'isDemo': true if meta.is_synthetic_demo else false, 'isRedo': true if meta.parent_run_id else false, 'hasMissingFields': true if (summary and summary.missing_fields) else false, 'templateColumns': plugin.get_template_columns(), 'fieldLabels': field_labels} | tojson }}</script>

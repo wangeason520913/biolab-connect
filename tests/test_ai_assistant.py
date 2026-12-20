@@ -174,8 +174,12 @@ class TestTwoInOneAiAssistant(unittest.TestCase):
                 plugin={"exp_id": "exp01_bradford"},
                 meta={"run_id": "DEMO-BRAD-01"},
             )
-        self.assertIn("二合一 AI 科學小助手", html)
-        self.assertIn("ai-question-options", html)
+        self.assertIn("AI 科學小助手", html)
+        self.assertIn("自由提問", html)
+        self.assertIn("ai-chat-log", html)
+        self.assertIn("ai-user-input", html)
+        self.assertNotIn("ai-question-options", html)
+        self.assertNotIn("排錯提問", html)
         self.assertIn("DEMO-BRAD-01", html)
 
     def test_tampering_and_prompt_injection_blocked_without_calling_llm(self) -> None:

@@ -13,7 +13,6 @@
     {% if summary and summary.result_table %}<a class="btn btn-outline report-download" href="{{ url_for('workspace.export_run', exp_id=plugin.exp_id, run_id=meta.run_id, kind='results-csv') }}">匯出分析結果 CSV ↓</a>{% else %}<button class="btn btn-outline" type="button" disabled>匯出分析結果 CSV ↓</button>{% endif %}
     <a class="btn btn-outline report-download" href="{{ url_for('workspace.export_run', exp_id=plugin.exp_id, run_id=meta.run_id, kind='xlsx') }}">匯出完整 Excel 報告 ↓</a>
     <a class="btn btn-outline report-download" href="{{ url_for('workspace.export_run', exp_id=plugin.exp_id, run_id=meta.run_id, kind='html') }}">匯出圖文 HTML 報告 ↓</a>
-    <a class="btn btn-outline" href="/compare?run_a={{ meta.run_id | urlencode }}">與其他組別比對可比較性 ↗</a>
   </div>
   <details class="ui-fold">
     <summary>展開匯出格式說明</summary>
