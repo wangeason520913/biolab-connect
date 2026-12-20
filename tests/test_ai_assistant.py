@@ -242,6 +242,45 @@ class TestTwoInOneAiAssistant(unittest.TestCase):
         self.assertIn("gemini-3.8-flash:generateContent", first_url)
         self.assertIn("gemini-3.5-flash-lite:generateContent", second_url)
 
+    def test_output_strips_latex_and_markdown_to_plain_text(self) -> None:
+        summary = _sample_summary()
+        rules = _sample_rules()
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.json.return_value = {
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {
+                                "text": (
+                                    "### 重點整理\n"
+                                    "1. **重複性**：目前獨立樣本數 $n=1$，線性指標 $R^2=0.962$。\n"
+                                    "2. 動力學參數 \\(V_{\\max}\\) 與 $K_m$，以及 $$\\Delta\\text{Cq} = \\frac{a}{b}$$。\n"
+                                    "3. 請保留 `OUTLIER_RETAINED` 標記。"
+                                )
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "fake-test-key", "GEMINI_MODEL": "gemini-3.5-flash-lite"}):
+            with patch("core.ai_assistant.engine.requests.post", return_value=mock_resp):
+                resp = build_assistant_response(summary, rules, user_message="請整理重點")
+
+        self.assertNotIn("$", resp.chat_reply)
+        self.assertNotIn("\\(", resp.chat_reply)
+        self.assertNotIn("\\frac", resp.chat_reply)
+        self.assertNotIn("**", resp.chat_reply)
+        self.assertNotIn("###", resp.chat_reply)
+        self.assertNotIn("`", resp.chat_reply)
+        self.assertIn("R²=0.962", resp.chat_reply)
+        self.assertIn("Vmax", resp.chat_reply)
+        self.assertIn("Km", resp.chat_reply)
+        self.assertIn("ΔCq", resp.chat_reply)
+        self.assertIn("OUTLIER_RETAINED", resp.chat_reply)
+
 
 if __name__ == "__main__":
     unittest.main()

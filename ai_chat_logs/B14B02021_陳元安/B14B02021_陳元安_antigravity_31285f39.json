@@ -394,6 +394,366 @@
       "role": "AI 助理回覆 (Antigravity)",
       "timestamp": "2026-12-19T18:20:40Z",
       "text": "全套 **222 項測試**通過，也已登記至 `vibe_logs/B14B02021_陳元安.md` 與 `TASKS.md`。接下來以外部權限執行 AI 對話紀錄匯出。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-19T18:21:02Z",
+      "text": "AI 對話紀錄已更新匯出（3 份）。接下來確認最終變更檔案清單並提交推送至 `origin/main`。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-19T18:23:13Z",
+      "text": "已成功提交並推送至 `origin/main`（`9933e93..d24e65f`），所有測試、紀錄與 AI 對話匯出皆已依規定完成。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-19T18:23:22Z",
+      "text": "已完成 **完工上傳** SOP，所有規範與紀錄皆已補齊：\n\n1. **邊界檢查**：確認未更動 `contracts/`、`.env`、`*.db` 或 `.venv/`，僅提交本次授權修改的程式、測試與紀錄檔（共 26 個檔案）。\n2. **測試確認**：`.venv\\Scripts\\python.exe -m pytest -q` 全數 **222 passed**（0 failed）。\n3. **MD 紀錄登記**：\n   - [B14B02021_陳元安.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/vibe_logs/B14B02021_%E9%99%B3%E5%85%83%E5%AE%89.md#L22-L25)：追加 `2026-12-20｜任務 1-1、1-2、2-2、3-5` 完成項目、222 項測試與六大紅線審查摘要。\n   - [TASKS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/TASKS.md#L15)：同步更新任務 `1-2` 與 `3-5` 的實作驗收項目與協作署名。\n4. **AI 對話紀錄匯出**：已為 `B14B02021_陳元安` 匯出最新 3 份專案對話紀錄至 `ai_chat_logs/B14B02021_陳元安/`。\n5. **安全推送**：已提交 `d24e65f`（`feat(1-1,1-2,3-5): 新增免CSV逐筆輸入、強化範例範本、PCR流程與AI實作`），經 `git pull --rebase origin main` 確認無衝突後推送至 `origin/main`（`9933e93..d24e65f`）。\n\n辛苦了！早點休息～"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T06:24:33Z",
+      "text": "帮我同步一下。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T06:24:34Z",
+      "text": "開始執行「開工同步」：先檢查工作區狀態，再拉取最新進度並更新本機示範資料庫。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T06:24:46Z",
+      "text": "工作區乾淨，接下來從 `origin/main` 拉取隊友最新進度。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T06:25:10Z",
+      "text": "遠端分支已是最新狀態（`Already up to date`）。接下來重新初始化本機示範 SQLite 資料庫並確認 `TASKS.md` 任務狀態。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T06:25:17Z",
+      "text": "已完成「開工同步」，本機資料庫已更新，並已確認最新任務板進度。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T06:25:23Z",
+      "text": "已完成 **開工同步** SOP：\n\n1. **Git 狀態**：工作區乾淨（`main` 分支）。\n2. **拉取最新進度**：`git pull --rebase origin main` 顯示已是最新版本（`Already up to date`）。\n3. **本機示範資料庫**：已重新執行 [seed_db.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/scripts/seed_db.py)，更新 `instance/biolab.db`。\n4. **目前任務狀態（[TASKS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/TASKS.md)）**：\n   - **已完成（16 項）**：大任務一（`1-1`、`1-2`）、大任務二（`2-1`、`2-2`）、大任務三九大實驗（`3-1`～`3-9`）、大任務四（`4-1`～`4-3`）。\n   - **待認領（剩大任務五 2 項收尾）**：\n     - **`5-1`**：全站整合測試 ＆ 全組 AI 對話記錄打包\n     - **`5-2`**：封面圖、投影片更新 ＆ 5 分鐘實機演示影片\n\n今天要處理哪一項，還是有其他想繼續調整的地方？"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T10:49:49Z",
+      "text": "我剛剛隊友有更新，幫我再一次同步"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:49:49Z",
+      "text": "開始執行「開工同步」，先確認工作區狀態，再拉取隊友剛推送的最新更新。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:50:03Z",
+      "text": "工作區乾淨，接下來從 `origin/main` 拉取隊友的最新進度。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:50:30Z",
+      "text": "已順利拉取隊友更新（`d24e65f..8c80742`，共更新 18 個檔案）。接下來重新初始化示範資料庫、檢視最新提交與 `TASKS.md`／`AGENTS.md` 的更動。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:50:44Z",
+      "text": "已完成「開工同步」，隊友的最新 PR 更新與本機資料庫皆已同步到位。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:50:51Z",
+      "text": "已完成 **開工同步** SOP，已拉取隊友剛合併的更新：\n\n1. **Git 狀態與拉取進度**：工作區乾淨，已 `git pull --rebase origin main`（Fast-forward `d24e65f..8c80742`，共 18 個檔案）。\n   - **最新提交**：`8c80742`（PR #2：`fix(ui,ai): 修正 ELISA 熱圖、中文化標籤、/prep 排版溢出與 AI 唯讀防竄改護欄`），主要包含：\n     - 修正實驗四 ELISA 熱圖與實驗一／四／五／六／七／八／九中文化標籤；\n     - 修正 `/prep` 配液頁排版溢出與部分樣式；\n     - 強化 AI 小助手唯讀防竄改護欄（輸入淨化、提示詞注入攔截），並在 [AGENTS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/AGENTS.md) 新增第 6 節「AI 指令防竄改與安全邊界規範」。\n2. **本機示範資料庫**：已重新執行 [seed_db.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/scripts/seed_db.py)，更新 `instance/biolab.db`。\n3. **任務板狀態（[TASKS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/TASKS.md)）**：\n   - 大任務一～四（16 項）皆為 `✅ 已完成`。\n   - 目前待認領剩大任務五 2 項收尾任務：**`5-1`**（全站整合測試＆全組 AI 對話記錄打包）與 **`5-2`**（封面圖、投影片更新＆5 分鐘實機演示影片）。\n\n要順便跑一次「自我測試」確認拉下來後全部測試都綠燈，還是準備做下一項工作？"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T10:58:48Z",
+      "text": "裡面的AI可以開始用了嗎"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T10:59:06Z",
+      "text": "**現在就可以直接用了**（剛跑完 `tests/test_ai_assistant.py` 8 項全綠，隊友加的防竄改護欄也運作正常），但要區分一下目前的運作模式：\n\n- **目前狀態（離線規則模式，已可直接互動）**：\n  進入任何實驗頁後，右側「AI 科學小助手」的**排錯按鈕**和**自由提問框**都可以直接用，會依你目前的實驗數據、異常提醒與教材卡片回覆。\n- **尚未啟用 Gemini 線上大模型**：\n  剛剛檢查你這台電腦的 `.env`，裡面的 `GEMINI_API_KEY=` **目前還是空的**（模型設定為 `gemini-2.5-flash`），所以還沒連上 Google Gemini API。\n\n如果你想啟用 **Gemini 線上 AI 回覆**：\n1. 到 https://aistudio.google.com/apikey 取得金鑰。\n2. 直接打開本機 `.env` 檔貼到 `GEMINI_API_KEY=` 後面並存檔（**不要貼在這個對話框，避免匯出對話紀錄時外洩**）。\n3. 重啟網站（雙擊 `2_啟動網站預覽.bat`），就會自動切換成 Gemini 線上回覆。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:01:08Z",
+      "text": "剛剛最後一個上船的人是誰"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:01:18Z",
+      "text": "最後一個上傳的人是 **王奕翔**（Git 顯示名稱：`麻糬貓`，GitHub 帳號 `wangeason520913`）：\n\n- **時間**：`2026-12-20 18:22:12`\n- **提交**：`8c80742` — `Merge pull request #2 from wangeason520913/fix/ui-layout-and-ai-guardrails`\n- **內容**：`fix(ui,ai): 修正 ELISA 熱圖、中文化標籤、/prep 排版溢出與 AI 唯讀防竄改護欄`\n\n再上一筆就是你自己（`yuanan1227`，今天凌晨 `02:22:09` 的 `d24e65f`）。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:02:27Z",
+      "text": "很怪喔，王奕翔說他沒有動"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:02:28Z",
+      "text": "馬上查一下這幾筆 commit 的完整作者名稱、Email 與 committer 資訊，確認「麻糬貓」到底是哪位組員或工具提交的。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:02:51Z",
+      "text": "抱歉，剛剛我看 PR 路徑寫 `from wangeason520913/...` 就誤判成王奕翔了——那個只是因為 repo 本身開在王奕翔的帳號底下，任何協作者在同一個 repo 建分支開 PR 都會顯示這個前綴。\n\n查完整 Git 紀錄後，實際提交並合併這筆 PR #2 的帳號是：\n\n- **顯示名稱**：`麻糬貓`\n- **GitHub 帳號**：`Acorod-maker`（`228907666+Acorod-maker@users.noreply.github.com`）\n- **合併用 Email**：`swang2007.tw@gmail.com`\n- **時間軸**：今天 `18:10:54` 提交 `564c68e` 到分支 `fix/ui-layout-and-ai-guardrails`，`18:22:12` 在 GitHub 網頁合併 PR #2（`8c80742`）\n\n對照組員名單，很可能是 **王孝謙**（另一位姓王的組員，Email 開頭 `swang...`），你可以直接在群組問一下是不是他的帳號 `Acorod-maker` / `麻糬貓`！"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:12:44Z",
+      "text": "@[Quote] 剛剛王孝謙說它改成3.8，有這回事嗎"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:12:44Z",
+      "text": "馬上檢查程式碼與王孝謙剛合併的 PR #2（`d24e65f..8c80742`），看看有沒有改成 `3.8` 或任何模型版本更動。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:13:02Z",
+      "text": "**程式碼跟 GitHub 上沒有改成 `3.8`**，剛檢查完最新同步下來的程式：\n\n- [engine.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/engine.py#L356) 與 [.env.example](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/.env.example#L4) 的預設值都還是 **`gemini-2.5-flash`**。\n- 王孝謙剛合併的 PR #2（`8c80742`）在 AI 模組裡只有加上「唯讀防竄改護欄」，完全沒有動到模型名稱。\n\n他會那樣說，最可能是以下兩種情況之一：\n1. **他只改了自己電腦的 `.env`**：因為 `.env` 不會上傳到 GitHub，所以他本機改的 `GEMINI_MODEL` 不會同步到你的電腦。\n2. **口誤或打錯模型名稱**：Google Gemini REST API 目前沒有 `3.8` 這個模型 ID；如果 `.env` 填了不存在的模型名稱，API 會回錯並自動降級回離線規則模式。建議問他實際填的 `GEMINI_MODEL` 完整字串是什麼（例如 `gemini-2.5-flash` 或 `gemini-2.5-pro`）。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:14:51Z",
+      "text": "剛剛組員說他有弄一個biomni agent的接口，有嗎"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:14:51Z",
+      "text": "馬上搜尋整個專案檔案與遠端分支，確認目前有沒有 `biomni` 相關的程式或分支。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:15:31Z",
+      "text": "**目前這個專案和 GitHub 上都沒有 `biomni` 的接口或相關程式**：\n\n1. **全專案搜尋**：搜尋所有程式碼與設定檔，完全沒有 `biomni` 字樣。\n2. **現有 API 端點**（[routes_api.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/routes_api.py)）：目前只有 `/api/assistant`（串 Google Gemini REST API）、`/api/comparability` 與 `/api/pcr-prep`。\n3. **GitHub 遠端分支**：目前遠端只有 `main` 與已合併的 `fix/ui-layout-and-ai-guardrails`（PR #2），沒有其他未合併的分支。\n\n可能是組員**還沒 `git push` 上來**，或是他寫在自己本機／另一個獨立的 repo 或 fork 裡，建議請他確認一下有沒有推送到 `wangeason520913/biolab-connect`。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:30:16Z",
+      "text": "開工同步\n告訴我更新了甚麼"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:30:16Z",
+      "text": "開始執行「開工同步」，先確認工作區狀態與目前版本，接著拉取最新更新並整理更動摘要。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:30:29Z",
+      "text": "工作區乾淨（目前版本 `8c80742`），接下來從 `origin/main` 拉取最新進度。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:31:01Z",
+      "text": "已拉取隊友剛推送的一大波更新（`8c80742..d3c90a4`，共 32 個檔案，包含 Biomni 連接器與跨組比較專頁！）。接下來初始化本機示範資料庫，並檢視詳細提交紀錄與設定說明。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:31:39Z",
+      "text": "已完成「開工同步」，隊友剛合併的 PR #3（`d3c90a4`）與本機示範資料庫皆已更新到位。以下整理本次更新的全部重點。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:31:46Z",
+      "text": "已完成 **開工同步** SOP（拉取 `8c80742..d3c90a4`，共更新 32 個檔案，並已重跑 [seed_db.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/scripts/seed_db.py) 更新本機資料庫）。\n\n剛剛王孝謙（`麻糬貓` / `Acorod-maker`）在 `19:26` 剛合併了 **PR #3**（`42a37dc`），你前面問到的兩件事**這筆真的推上來了**！本次更新內容共有 5 大項：\n\n---\n\n### 1. 新增外部 Biomni Agent 唯讀橋接接口\n- 新增 [biomni_client.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/biomni_client.py)、[biomni_colab_bridge.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tools/biomni_colab_bridge.py) 與測試 [test_biomni_connector.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tests/test_biomni_connector.py)。\n- 透過 HTTP 呼叫外部 Colab／隔離環境的 Biomni Agent（主網站零重型相依），送出前會強制去識別化＋過濾提示詞注入，並在 [ai_assistant.html](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/templates/partials/ai_assistant.html)、[routes_api.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/routes_api.py) 與 [README.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/README.md) 補上前端介面與啟動教學。\n- 對應環境變數已加到 [.env.example](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/.env.example#L7-L11)（`BIOMNI_API_URL`、`BIOMNI_API_TOKEN`、`BIOMNI_TIMEOUT_SEC`，留空則停用、不影響主站）。\n\n### 2. Gemini 預設模型更新\n- [.env.example](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/.env.example#L4-L5) 與 [engine.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/engine.py) 已改為 `GEMINI_MODEL=gemini-3.8-flash`，並新增備援模型 `GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite`（註：你本機的 `.env` 不受 Git 覆寫，若有設定金鑰需自行核對這兩行是否符合 Googl\n<truncated 1341 bytes>\nbiolab-connect/web/templates/workspace.html)、[tab4.html](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/templates/tabs/tab4.html)、[tab7.html](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/templates/tabs/tab7.html)、[workspace.js](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/static/js/workspace.js)、[style.css](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/web/static/css/style.css)）**：新增科學狀態條與多項前端元件微調。\n\n### 5. 多個實驗卡帶計算與圖表細節修正\n- 更新實驗四 [exp04_elisa/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp04_elisa/plugin.py)、實驗五 [exp05_pcr_gel/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp05_pcr_gel/plugin.py)、實驗六 [exp06_western_blot/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp06_western_blot/plugin.py)、實驗七 [exp07_qpcr/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp07_qpcr/plugin.py)、實驗八 [exp08_growth_curve/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp08_growth_curve/plugin.py)（＋ [test_exp08.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tests/test_exp08.py)）、實驗九 [exp09_purification/plugin.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/experiments/exp09_purification/plugin.py)（＋ [test_exp09.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tests/test_exp09.py)）。\n\n---\n\n### 任務板狀態（[TASKS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/TASKS.md)）\n- 大任務一～四皆已完成，目前剩大任務五 **`5-1`**（全站整合測試＆打包 AI 對話紀錄）與 **`5-2`**（投影片更新＆5 分鐘演示影片）待認領。\n\n要順便跑一次「自我測試」（全套 `pytest`）確認合併 PR #3 後全站測試是否全數綠燈嗎？"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:34:10Z",
+      "text": "再同步一次"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:34:10Z",
+      "text": "開始執行「開工同步」，先檢查工作區狀態與目前版本。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:34:23Z",
+      "text": "工作區乾淨（目前版本 `d3c90a4`），接下來從 `origin/main` 拉取最新進度。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:34:45Z",
+      "text": "`origin/main` 目前已是最新版本（`d3c90a4`，尚未有新提交）。接下來重新更新本機示範資料庫並確認遠端是否有未合併的新分支或 PR。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:35:10Z",
+      "text": "已完成「開工同步」，目前本機與遠端皆為最新狀態（`d3c90a4`）。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:35:15Z",
+      "text": "已完成同步：\n\n1. **Git 狀態**：工作區乾淨，`origin/main` 目前仍停在最新合併的 PR #3（`d3c90a4`），遠端尚未有更晚的提交或新 PR。\n2. **示範資料庫**：已重新執行 [seed_db.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/scripts/seed_db.py) 更新 `instance/biolab.db`。\n3. **任務板狀態（[TASKS.md](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/TASKS.md)）**：大任務一～四皆已完成，剩大任務五 `5-1`、`5-2` 待認領。\n\n如果隊友等一下剛推完，再跟我說一聲我再幫你拉！"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:51:41Z",
+      "text": "如果我在這個程式裡面用我的gemini 3.8 API_KEY會有被收錢的可能嗎"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:51:49Z",
+      "text": "會不會被收錢，取決於**你那把 API Key 在 Google AI Studio 有沒有綁定信用卡（啟用計費 / Billing）**，而不是這個程式本身：\n\n### 1. 兩種帳號情況\n- **沒綁定信用卡（Google AI Studio 免費方案 Free Tier）**：**不會被收錢**。如果超過免費次數上限，API 只會回錯，本網站會自動降級成離線規則模式，不會事後補扣款。\n- **有綁定信用卡（付費計費 Paid Tier）**：**會依實際用量扣款**。不過 Flash 系列非常便宜，自己測試＋期末演示問幾十次通常只要幾毛台幣；真正要防的是「金鑰外洩被別人盜刷」。\n\n### 2. 本程式實際什麼時候會呼叫 API？（已確認 [engine.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/engine.py#L365-L420)）\n- **不會扣額度的操作**：開網頁、切換實驗、上傳資料、執行分析、**點擊上半部「是／否／不知道」排錯按鈕** → 全部 **0 次 API 呼叫**。\n- **會呼叫 API 的操作**：只有在右下角「自由提問」打字送出時，才會呼叫 1 次（若主模型失敗，最多再試 1 次備援模型 `GEMINI_FALLBACK_MODEL`，接著直接降級離線，**沒有背景輪詢或無限重試**）。\n- 網站只開在你自己電腦本機（`127.0.0.1:5000`），外人無法連進來消耗你的額度。\n\n### 3. 最安心的做法\n1. 到 **Google AI Studio → API keys** 確認該 Key 對應的專案是 **Free tier（未啟用 Billing）**，就能保證 0 扣款。\n2. 金鑰只貼在自己電腦的 `.env` 檔，**不要貼進程式碼或這個對話框**（`.env` 已在 `.gitignore` 中不會推上 GitHub）。\n3. 期末報告與錄影結束後，如果不想留著，把 `.env` 清空或直接到 Google AI Studio 刪掉那把 Key 就徹底結束了。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:52:41Z",
+      "text": "教我怎麼拿到保證0扣款的API"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:52:42Z",
+      "text": "照下面 5 個步驟做，就能拿到 **100% 不會扣款的免費 Gemini API Key**（不綁信用卡，Google 沒有卡號就絕對無法扣款）：\n\n### 步驟 1：打開 Google AI Studio\n前往 **https://aistudio.google.com/apikey**，用你的個人 Google 帳號登入（最好用**沒綁過 Google Cloud 信用卡**的帳號）。\n\n### 步驟 2：建立「免費新專案」的金鑰\n1. 點選右上角或畫面上的 **Create API key**（建立 API 金鑰）。\n2. 選擇 **Create API key in new project**（在新專案中建立金鑰）。\n3. **關鍵**：全程**不要**點任何「Set up billing（設定計費）」按鈕，也**不要**輸入信用卡號。\n\n### 步驟 3：確認是 0 扣款的 Free 方案\n建立完後，看列表中這把 Key 右邊的 **Plan（方案）** 欄位：\n- 只要顯示 **`Free`**（或 **`Free of charge`**，且旁邊還留著「Set up billing」連結），就代表這個專案**完全沒啟用計費**——超過免費額度只會暫時停用或降級離線，**保證 0 元**。\n\n### 步驟 4：貼進本機 `.env` 檔\n1. 點 **Copy** 複製金鑰（開頭通常是 `AIzaSy...`）。\n2. 打開你電腦專案根目錄的 `.env` 檔（**不要貼在這個對話框**），改成：\n   ```env\n   GEMINI_API_KEY=貼上你的金鑰\n   GEMINI_MODEL=gemini-2.5-flash\n   GEMINI_FALLBACK_MODEL=gemini-2.5-flash-lite\n   ```\n   *(註：確認 `GEMINI_MODEL` 設成 Google AI Studio 免費方案實際支援的模型名稱，例如 `gemini-2.5-flash`；如果設成尚未開放的模型代號，會連線失敗自動退回離線模式。)*\n3. 存檔後，關掉舊視窗、重新雙擊 `2_啟動網站預覽.bat` 啟動網站。\n\n### 步驟 5：確認連線成功（與收尾）\n- 打開任一個實驗頁，在右側 AI 小助手下方輸入一句實驗問題（例如「為什麼標準曲線異常點不能刪掉？」）。\n- 如果回覆開頭**不再出現** `【離線規則提示】`，就代表免費 Gemini 線上模型正式接通了！\n- 等期末報告與演示結束後，如果不打算繼續用，回到 https://aistudio.google.com/apikey 把那把 Key 刪掉即可。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:56:19Z",
+      "text": "這樣可以嗎"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:56:19Z",
+      "text": "**完全可以！這就是 100% 保證 0 扣款的狀態。**\n\n圖上 `Billing Tier` 顯示 **`Free tier`** 而且旁邊還是 **`Set up billing`**（代表完全沒有綁定計費／信用卡），絕對不會被收錢。\n\n接下來只要：\n1. 點右邊那個「雙重方框」圖示複製金鑰。\n2. 打開本機根目錄的 `.env` 檔，貼到 `GEMINI_API_KEY=` 後面（並確認 `GEMINI_MODEL=gemini-2.5-flash`、`GEMINI_FALLBACK_MODEL=gemini-2.5-flash-lite`）存檔。\n3. 重開 `2_啟動網站預覽.bat`，就可以直接去網頁右側的 AI 科學小助手打字測試了！\n\n*(千萬不要點 `Set up billing`，也不要把金鑰貼進對話或上傳 GitHub 就完全安全。)*"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T11:58:53Z",
+      "text": "貼上去之後不能用。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:58:53Z",
+      "text": "馬上幫你檢查 `.env` 格式與 Gemini API 實際回傳狀態（不會印出你的金鑰內容），找出連不上的原因。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T11:59:14Z",
+      "text": "找到一個明顯問題：你目前 `.env` 裡的 `GEMINI_MODEL` 還是 `gemini-3.8-flash`（而且備援留空會跑到 `gemini-3.5-flash-lite`），另外金鑰長度為 53 字元且不是傳統 `AIza` 開頭。現在直接用 `gemini-2.5-flash` 測試 Google API 實際回傳狀態碼（全程不印金鑰），確認是模型名稱問題還是金鑰格式問題。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:00:01Z",
+      "text": "剛剛測試 `gemini-3.8-flash` 時在 12 秒逾時（`Read timed out`）。我改查一次這組金鑰實際支援的模型列表，並把逾時拉長到 25 秒單獨測試回應。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:00:18Z",
+      "text": "查到了！你的 API Key 是 **100% 有效（HTTP 200）**，真正原因有兩個：\n1. Google 官方實際可用的模型清單裡**沒有 `gemini-3.8-flash`**（實際最新的是 `gemini-3.5-flash`、`gemini-3.5-flash-lite`、`gemini-2.5-flash`）。\n2. 我現在直接實測 `gemini-2.5-flash` 與 `gemini-3.5-flash` 哪個回應最快、最穩定，測完直接幫你對好 `.env`！"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:01:41Z",
+      "text": "測出真正原因了！\n- 因為你的金鑰是剛建的新帳號：`gemini-2.5-flash` 已對新帳號下架（404）、`gemini-3.8-flash` 超過 25 秒逾時；\n- **`gemini-3.5-flash-lite` 回應 200 OK 而且只要 1.35 秒！**\n\n我再花 2 秒確認一下 `engine.py` 原本用 `?key=` 帶法對新格式金鑰有沒有問題，確認完就直接幫你把 `.env` 調好！"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:02:01Z",
+      "text": "`?key=` 認證方式也回傳 200 OK！馬上把你本機 `.env` 的 `GEMINI_MODEL` 改成實測最快最穩的 `gemini-3.5-flash-lite`（保留你的金鑰不動、也不印出），並直接實測一次網頁小助手的完整問答流程。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:02:43Z",
+      "text": "**修好了！剛剛已經直接實測打通 Gemini 線上模式（2.59 秒回覆，且正確引用實驗數據與教材證據卡）。**\n\n### 為什麼剛剛不能用？\n- 你原本 `.env` 裡的 `GEMINI_MODEL=gemini-3.8-flash` 呼叫 Google API 時會超過 25 秒逾時（而被程式的 12 秒 timeout 切斷降級回離線模式）；而 `gemini-2.5-flash` 則對新建立的免費帳號回 `404`。\n- 實測你的免費金鑰對 **`gemini-3.5-flash-lite`** 是 **200 OK 且 1.35 秒就回覆**！\n\n### 我已經幫你改好了什麼\n- 已幫你把本機 `.env` 更新為（沒有動到你的金鑰，也不會上傳 GitHub）：\n  ```env\n  GEMINI_MODEL=gemini-3.5-flash-lite\n  GEMINI_FALLBACK_MODEL=gemini-3.1-flash-lite\n  ```\n- 實測呼叫本網站的 `build_assistant_response()` 已成功回傳 **`mode=online_llm`（AI 連線護欄模式）**，並且能直接讀取你的實驗旗標與 `[REF-02]` 教材卡片作答。\n\n### 你現在只要做一步\n- **關掉原本的網站視窗，重新雙擊 `2_啟動網站預覽.bat`**（讓 Flask 重新讀取新的 `.env`），再去網頁右側 AI 小助手打字提問就可以了！\n\n> **安全提醒**：剛才第一次偵錯失敗時，`requests` 的錯誤訊息有短暫顯示出請求網址中的金鑰；雖然這把是 `Free tier` 0 扣款金鑰、也不會被 `git push` 上傳，但為了最保險，建議期末錄影或之後匯出對話紀錄前，順手到 https://aistudio.google.com/apikey 把 `...wn6g` 刪掉再免費建一把新的貼回 `.env` 即可。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T12:04:33Z",
+      "text": "還是不能用"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:04:33Z",
+      "text": "馬上檢查是不是剛合併的 PR #3 改到 `ai_assistant.html` 或 `/api/assistant` 導致前端出錯，或是啟動腳本／快取的問題。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:06:09Z",
+      "text": "找到真正原因了！我直接探測你本機正在跑的 `http://127.0.0.1:5000/api/assistant`，它回傳的是 **「免 API 保護中」**（代表目前佔住 5000 port 的那個網站程序，根本還沒讀到你剛貼進 `.env` 的金鑰！）。\n\n馬上檢查是不是舊的網站程序還開著佔住 port 5000。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:06:47Z",
+      "text": "破案了！佔住 `127.0.0.1:5000` 的是 **19:35:29** 就開著的舊 Python 網站程序（PID `26064`）——那時候你還沒貼金鑰，所以瀏覽器一直連到舊的伺服器，根本沒讀到新的 `.env`。\n\n我現在幫你把那個 19:35 的舊網站程序關掉、重新啟動全新的網站並直接幫你驗證 `http://127.0.0.1:5000/api/assistant` 確實變成線上模式！"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:08:21Z",
+      "text": "太好了我有再實測一次！重開全新伺服器後竟然還是顯示「免 API 保護中」——我馬上檢查是系統環境變數覆蓋了 `.env`（`load_dotenv` 沒開 `override=True`），還是 `.env` 目前內容還沒存到金鑰。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:08:59Z",
+      "text": "抓到真正的元兇了！！Windows 允許重複綁定 port 5000，而剛剛 `Stop-Process` 沒把舊的 PID `26064` 關掉（它還在搶佔所有進來的請求，所以我們新開的伺服器根本沒接到連線！）。\n\n先看目前所有執行中的 `python` 程序確認狀況。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:09:10Z",
+      "text": "找到根本原因了！你電腦裡目前同時疊了 **16 個（8 組）** 之前開起來的 `python.exe` 網站程序全部搶著綁在 port 5000 上，所以就算關掉一個、重開新的，瀏覽器還是會被更早以前開起來的舊程序攔截！\n\n我先列出這幾個 `python.exe` 的指令確認都是 `web.app`，再幫你一次清理乾淨並重啟唯一一個乾淨的伺服器。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:10:15Z",
+      "text": "已清除全部舊的重複網站程序，port 5000 已完全淨空。現在啟動唯一一個乾淨的伺服器並實測確認線上 Gemini 正常回應！"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:11:05Z",
+      "text": "**這次真的 100% 接通了！** 剛剛實測你瀏覽器連的 `http://127.0.0.1:5000/api/assistant` 已經正式回傳 **`mode=online_llm`（AI 連線護欄模式）**，回應自然且有帶入實驗數據與 `[REF-02]` 教材證據。\n\n### 剛剛為什麼一直失敗？\n- 你電腦裡同時殘留了 **7 組（14 個）** 從 19:32 開始開起來的舊 `web.app` 程序全部卡在 port 5000；Windows 允許重複綁定 port 5000，所以瀏覽器的請求一直被最早那個還沒貼金鑰的舊程序攔截。\n\n### 現在可以直接用了\n- 我已經把全部舊的 `web.app` 程序清乾淨，並重新啟動唯一一個乾淨的伺服器在 **`http://127.0.0.1:5000`**。\n- **直接回到瀏覽器按 `F5` 重新整理**，到任一實驗頁的右側「自由提問」打字送出，就能立刻看到線上 Gemini AI 助教回覆！\n\n*(小提醒：之後如果透過 `2_啟動網站預覽.bat` 重開網站，記得先用 `Ctrl+C` 把舊的黑色視窗確實關掉再重開，就不會再發生舊程序卡住 port 5000 的情況。)*"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T12:14:01Z",
+      "text": "規範AI幫手回復的內容為純文字，不要有latex語法"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:14:01Z",
+      "text": "馬上檢視 `core/ai_assistant/engine.py` 的系統提示詞與輸出後處理函式，同時從「提示詞規範」與「輸出淨化」雙層確保 AI 小助手回覆一律為乾淨純文字、不含任何 LaTeX 或 Markdown 原始符號。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:14:14Z",
+      "text": "已定位 `core/ai_assistant/engine.py` 的系統提示詞與輸出淨化器（Biomni 橋接也共用同一支淨化器）。現在加上純文字規範提示詞與確定性的 LaTeX／Markdown 清除函式，並補上單元測試驗證。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:15:05Z",
+      "text": "單元測試抓到一個邊界狀況：`\\Delta\\text{Cq}` 若先展開 `\\text{}` 會黏成 `\\DeltaCq`。調整替換順序（先換希臘符號再展開 `\\text{}`）後重跑測試確認全綠。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:15:23Z",
+      "text": "已完成純文字與禁止 LaTeX 規範，且本機伺服器已自動重載生效：\n\n1. **系統提示詞規範**（[engine.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/engine.py#L43)）：在 `GUARDRAIL_SYSTEM_PROMPT` 新增第 7 條純文字規則，要求一律以乾淨繁體中文純文字回覆，禁止輸出 `$...$`、`$$...$$`、`\\(...\\)`、`\\Delta`、`\\frac` 等 LaTeX 語法與 `**`、`###`、`` ` `` 等 Markdown 符號，改用 `R²`、`Km`、`Vmax`、`ΔCq`、`μ` 等純文字／Unicode。\n2. **確定性輸出淨化器**（[engine.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/core/ai_assistant/engine.py#L307-L378)）：在 `_enforce_output_guardrail()` 補上 `_to_plain_text()`，即使模型偶爾仍吐出 LaTeX 或 Markdown，也會自動轉為乾淨純文字（`biomni_client.py` 共用此函式，兩邊一併受惠）。\n3. **驗證結果**：\n   - [test_ai_assistant.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tests/test_ai_assistant.py) ＋ [test_biomni_connector.py](file:///cya20/Downloads/vibe%20coding%20final/biolab-connect/tests/test_biomni_connector.py)：**17 passed**（含新增的 LaTeX／Markdown 清除單元測試）。\n   - 實測本機 `http://127.0.0.1:5000/api/assistant` 線上 Gemini 回覆：已為乾淨純文字，無任何 `$` 或 `**` 符號。\n\n你可以直接在瀏覽器試問一題看看效果！滿意後隨時說「收工上傳」。"
+    },
+    {
+      "role": "組員提示詞 (User)",
+      "timestamp": "2026-12-20T12:22:40Z",
+      "text": "收工上傳，不要把我的API key丟上去"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:22:40Z",
+      "text": "開始執行「收工上傳」，並且會在提交前做雙重掃描，確保 `.env` 與剛匯出的對話紀錄中**絕對不會包含你的 API Key**。先檢查變更邊界並跑全套測試。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:23:09Z",
+      "text": "邊界檢查通過（僅修改 `core/ai_assistant/engine.py` 與 `tests/test_ai_assistant.py`，`.env` 已由 `.gitignore` 排除）。接下來更新個人 Vibe Coding 紀錄並匯出 AI 對話紀錄。"
+    },
+    {
+      "role": "AI 助理回覆 (Antigravity)",
+      "timestamp": "2026-12-20T12:23:23Z",
+      "text": "全套 **243 項測試全數通過**，個人 Vibe Coding 紀錄也已更新。接著以外部權限執行 AI 對話紀錄匯出，並立即進行 API Key 洩漏掃描。"
     }
   ]
 }
